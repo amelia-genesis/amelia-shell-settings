@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: BSD-3-Clause
+"""Launcher for Amelia Shell Settings (UI + search index export)."""
+
+import os
+import shutil
+import sys
+
+PKG_ROOT = "/usr/lib/amelia-shell-settings"
+if os.path.isdir(PKG_ROOT) and PKG_ROOT not in sys.path:
+    sys.path.insert(0, PKG_ROOT)
+else:
+    REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
+
+
+def _find_native_ui_binary() -> str | None:
+    for candidate in (
+        "/usr/lib/amelia-shell/amelia-settings-ui",
+        shutil.which("amelia-settings-ui"),
+    ):
+        if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def main() -> int:
+    if "--export-index" in sys.argv[1:]:
+        from amelia_settings.backend import SettingsBackend
+
+        path = SettingsBackend().export_search_index()
+        print(path)
+        return 0
+
+    native_bin = _find_native_ui_binary()
+    if native_bin:
+        env = os.environ.copy()
+        shell_lib = "/usr/lib/amelia-shell"
+        if os.path.isdir(shell_lib):
+            ld = env.get("LD_LIBRARY_PATH", "")
+            env["LD_LIBRARY_PATH"] = f"{shell_lib}:{ld}" if ld else shell_lib
+        os.execve(native_bin, [native_bin, *sys.argv[1:]], env)
+
+    from amelia_settings.ui import main as ui_main
+
+    return ui_main(sys.argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

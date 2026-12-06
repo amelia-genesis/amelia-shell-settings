@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=System Settings
+Comment=Configure Amelia Shell, display, network, Bluetooth, and system preferences
+Exec=amelia-settings %U
+Icon=amelia-settings
+Terminal=false
+Categories=Settings;System;
+Keywords=settings;preferences;display;wifi;bluetooth;sound;power;theme;
+StartupNotify=true

@@ -1,0 +1,5 @@
+amelia_settings/* usr/lib/amelia-shell-settings/amelia_settings/
+bin/amelia-settings usr/bin/
+bin/amelia-settingsd usr/bin/
+data/amelia-settings.desktop usr/share/applications/
+data/amelia-settings.svg usr/share/icons/hicolor/scalable/apps/

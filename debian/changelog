@@ -1,0 +1,5 @@
+amelia-shell-settings (0.1.0-1) unstable; urgency=medium
+
+  * Initial ChromeOS-aligned Settings skeleton, JSON-RPC daemon, and GTK4/Libadwaita UI.
+
+ -- Limorina <limorina@users.noreply.github.com>  Sun, 06 Dec 2026 12:04:00 +0700

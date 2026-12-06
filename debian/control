@@ -1,0 +1,26 @@
+Source: amelia-shell-settings
+Section: utils
+Priority: optional
+Maintainer: Limorina <limorina@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/amelia-genesis/amelia-shell-settings
+Rules-Requires-Root: no
+
+Package: amelia-shell-settings
+Architecture: all
+Depends:
+ gir1.2-adw-1,
+ gir1.2-gtk-4.0,
+ python3,
+ python3-gi,
+ ${misc:Depends},
+Recommends:
+ bluez,
+ network-manager,
+ pipewire-pulse,
+ wireplumber,
+Description: ChromeOS-aligned Settings app & daemon for Amelia Shell
+ Standalone Material Design 3 Settings UI (GTK4 + Libadwaita) and
+ pluggable JSON-RPC 2.0 backend daemon (amelia-settingsd) following
+ the ChromiumOS Ash Settings information architecture.
